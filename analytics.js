@@ -5,7 +5,6 @@
   // Keep local development and previews out of production reports.
   if (!['kanavbuilds.github.io', 'usword.onrender.com'].includes(location.hostname)) return;
   let loaded = false;
-  let banner;
   const readChoice = () => {
     try { return localStorage.getItem(storageKey); } catch { return null; }
   };
