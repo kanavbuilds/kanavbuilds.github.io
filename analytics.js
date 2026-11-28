@@ -47,17 +47,26 @@
       }
     }
   }
-  // Inline controls avoid interrupting a visit. Analytics remains off until enabled.
+  let enabled = readChoice() === 'granted';
+  if (enabled) enable();
+  const target = document.querySelector('[data-analytics-controls]');
+  if (!target) {
+    if (!document.querySelector('a[href*="/privacy/"]')) {
+      const privacy = document.createElement('a');
+      privacy.className = 'analytics-privacy';
+      privacy.href = location.hostname === 'usword.onrender.com' ? '/privacy/' : 'https://kanavbuilds.github.io/privacy/';
+      privacy.textContent = 'Privacy';
+      (document.querySelector('footer') || document.body).appendChild(privacy);
+    }
+    return;
+  }
   const controls = document.createElement('div');
   controls.className = 'analytics-settings';
   controls.setAttribute('aria-label', 'Website analytics');
   const label = document.createElement('span');
   const toggle = document.createElement('button');
   toggle.type = 'button';
-  const details = document.createElement('a');
-  details.href = 'https://kanavbuilds.github.io/privacy/';
-  details.textContent = 'Privacy';
-  let enabled = readChoice() === 'granted';
+
   function renderChoice() {
     label.textContent = 'Analytics ' + (enabled ? 'on' : 'off');
     toggle.textContent = enabled ? 'Disable' : 'Enable';
@@ -70,9 +79,6 @@
     renderChoice();
   });
   renderChoice();
-  controls.append(label, toggle, details);
-  const footer = document.querySelector('footer');
-  if (!footer) controls.classList.add('analytics-settings-floating');
-  (footer || document.body).appendChild(controls);
-  if (enabled) enable();
+  controls.append(label, toggle);
+  target.appendChild(controls);
 })();

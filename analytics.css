@@ -3,3 +3,6 @@
 .analytics-settings a { color: inherit; }
 .analytics-settings button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .analytics-settings-floating { position: fixed; bottom: 8px; left: 8px; z-index: 100; margin: 0; padding: 5px 9px; background: #fafbfc; color: #202b35; border: 1px solid #dce2e7; border-radius: 4px; }
+
+.analytics-privacy { position: fixed; bottom: 8px; left: 8px; z-index: 100; padding: 3px 8px; background: #fafbfc; color: #202b35; font: 14px/1.5 system-ui,sans-serif; }
+[data-analytics-controls] .analytics-settings { margin: 12px 0; }
