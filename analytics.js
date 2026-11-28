@@ -3,7 +3,7 @@
   const measurementId = 'G-9LBJXVE4WB';
   const storageKey = 'kanav-analytics-consent';
   // Keep local development and previews out of production reports.
-  if (location.hostname !== 'kanavbuilds.github.io') return;
+  if (!['kanavbuilds.github.io', 'usword.onrender.com'].includes(location.hostname)) return;
   let loaded = false;
   let banner;
   const readChoice = () => {
@@ -45,32 +45,32 @@
       }
     }
   }
-  function showChoice() {
-    if (banner) { banner.querySelector('button').focus(); return; }
-    banner = document.createElement('aside');
-    banner.className = 'analytics-choice';
-    banner.setAttribute('aria-label', 'Optional website analytics');
-    const text = document.createElement('p');
-    text.textContent = 'Allow visit analytics? Google Analytics helps me understand which pages people read and how they find this site.';
-    const details = document.createElement('a');
-    details.href = '/privacy/'; details.textContent = 'Details';
-    const actions = document.createElement('div');
-    for (const [label, value] of [['Allow analytics', 'granted'], ['No thanks', 'denied']]) {
-      const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
-      button.addEventListener('click', () => {
-        setChoice(value);
-        value === 'granted' ? enable() : disable();
-        banner.remove(); banner = null;
-      });
-      actions.appendChild(button);
-    }
-    actions.appendChild(details); banner.append(text, actions); document.body.appendChild(banner);
+  // Inline controls avoid interrupting a visit. Analytics remains off until enabled.
+  const controls = document.createElement('div');
+  controls.className = 'analytics-settings';
+  controls.setAttribute('aria-label', 'Website analytics');
+  const label = document.createElement('span');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  const details = document.createElement('a');
+  details.href = 'https://kanavbuilds.github.io/privacy/';
+  details.textContent = 'Privacy';
+  let enabled = readChoice() === 'granted';
+  function renderChoice() {
+    label.textContent = 'Analytics ' + (enabled ? 'on' : 'off');
+    toggle.textContent = enabled ? 'Disable' : 'Enable';
+    toggle.setAttribute('aria-label', enabled ? 'Disable Google Analytics' : 'Enable Google Analytics');
   }
-  const settings = document.createElement('button');
-  settings.type = 'button'; settings.className = 'analytics-settings'; settings.textContent = 'Analytics preferences';
-  settings.addEventListener('click', showChoice);
-  const footer = document.querySelector('footer') || document.body;
-  footer.appendChild(settings);
-  if (readChoice() === 'granted') enable();
-  else if (readChoice() !== 'denied') showChoice();
+  toggle.addEventListener('click', () => {
+    enabled = !enabled;
+    setChoice(enabled ? 'granted' : 'denied');
+    enabled ? enable() : disable();
+    renderChoice();
+  });
+  renderChoice();
+  controls.append(label, toggle, details);
+  const footer = document.querySelector('footer');
+  if (!footer) controls.classList.add('analytics-settings-floating');
+  (footer || document.body).appendChild(controls);
+  if (enabled) enable();
 })();
