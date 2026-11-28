@@ -1,29 +1,26 @@
-html { background: white; color: #111; }
-body { margin: 0; font: 16px/1.45 "Times New Roman", Times, serif; }
-main { width: min(760px, calc(100% - 36px)); margin: 34px auto 60px; }
-header { text-align: center; }
-h1 { margin: 0; font-size: 32px; font-weight: bold; }
-header p { margin: 4px 0 0; }
-hr { border: 0; border-top: 1px solid #777; margin: 25px 0; }
-h2 { font-size: 18px; margin: 26px 0 8px; }
-p { margin: 8px 0; }
-ul { margin: 8px 0; padding-left: 28px; }
-li { margin: 4px 0; }
-a { color: #0000ee; text-decoration: underline; }
-a:visited { color: #551a8b; }
-footer { text-align: center; font-size: 13px; }
-.paper header { text-align: left; }
-.paper h1 { line-height: 1.15; }
-.paper nav { margin-bottom: 24px; }
-.paper .publication { margin-top: 12px; }
-.paper .paper-links { margin-top: 16px; }
-.paper dl { margin: 12px 0; }
-.paper dt { font-weight: bold; margin-top: 16px; }
-.paper dd { margin: 4px 0 0; }
-.paper blockquote { margin: 16px 0; padding-left: 18px; border-left: 2px solid #777; }
-.paper pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; padding: 16px; background: #f4f4f4; }
-.paper a { overflow-wrap: anywhere; }
-.skip-link { position: absolute; top: -100px; left: 18px; background: white; padding: 8px; }
+.site-header { width: min(1540px, calc(100% - 64px)); min-height: 112px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.site-header .name { font-size: 22px; font-weight: 850; letter-spacing: -.04em; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 14px; }
+main { width: min(760px, calc(100% - 64px)); margin: 44px auto 60px; }
+h1 { margin: 0 0 16px; font-size: clamp(30px, 3.1vw, 48px); line-height: 1.08; letter-spacing: -.055em; font-weight: 500; }
+h2 { font-size: 24px; line-height: 1.2; letter-spacing: -.035em; font-weight: 500; margin: 32px 0 12px; }
+p { margin: 12px 0; }
+.intro > p, .publication, .paper header > p, footer { color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+ul { margin: 12px 0; padding-left: 22px; }
+li { margin: 10px 0; }
+footer { font-size: 14px; }
+.paper > nav { margin-bottom: 28px; color: var(--muted); font-size: 14px; }
+.paper .paper-links { margin-top: 20px; color: var(--ink); }
+.paper header > p:last-child { font-size: 14px; }
+.paper dt { font-weight: 700; margin-top: 20px; }
+.paper dd { margin: 6px 0 0; color: var(--muted); }
+.paper pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, monospace; padding: 20px; background: #0b1922; border: 1px solid var(--line); }
+.skip-link { position: absolute; top: -100px; left: 18px; background: var(--paper); padding: 8px; }
 .skip-link:focus { top: 8px; }
-:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
-@media (max-width: 500px) { main { margin-top: 24px; } h1 { font-size: 27px; } }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 640px) {
+  .site-header, main { width: calc(100% - 32px); }
+  .site-header { min-height: 84px; flex-wrap: wrap; padding-block: 20px; gap: 12px; }
+  main { margin-top: 28px; }
+}
