@@ -1,84 +1,56 @@
 (() => {
   'use strict';
-  const measurementId = 'G-9LBJXVE4WB';
-  const storageKey = 'kanav-analytics-consent';
-  // Keep local development and previews out of production reports.
-  if (!['kanavbuilds.github.io', 'usword.onrender.com'].includes(location.hostname)) return;
-  let loaded = false;
-  const readChoice = () => {
-    try { return localStorage.getItem(storageKey); } catch { return null; }
+  const tokens = {
+    'kanavbuilds.github.io': 'b275801408cc4b7a91cf5f513ef4661c',
+    'usword.onrender.com': 'db51c9eee2ed43a8bb47f34c68bf8728'
   };
-  const setChoice = value => {
-    try { localStorage.setItem(storageKey, value); } catch { /* Session choice still applies. */ }
-  };
-  function enable() {
-    window['ga-disable-' + measurementId] = false;
-    if (loaded) {
-      window.gtag('consent', 'update', { analytics_storage: 'granted' });
-      return;
-    }
-    loaded = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('consent', 'default', {
-      analytics_storage: 'granted', ad_storage: 'denied',
-      ad_user_data: 'denied', ad_personalization: 'denied'
-    });
-    window.gtag('js', new Date());
-    window.gtag('config', measurementId, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
-      page_referrer: document.referrer ? new URL(document.referrer).origin : ''
-    });
-    const tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-    document.head.appendChild(tag);
-  }
-  function disable() {
-    window['ga-disable-' + measurementId] = true;
-    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
-    for (const cookie of document.cookie.split(';')) {
-      const name = cookie.split('=')[0].trim();
-      if (!/^_ga(?:_|$)/.test(name)) continue;
-      for (const domain of ['', ';domain=kanavbuilds.github.io', ';domain=.kanavbuilds.github.io']) {
-        document.cookie = name + '=;max-age=0;path=/' + domain + ';SameSite=Lax';
-      }
+  // Production hostnames only: previews never enter the reports.
+  const token = tokens[location.hostname];
+  if (token) {
+  // Retire the old Google tag and remove its first-party browser data.
+  window['ga-disable-G-9LBJXVE4WB'] = true;
+  try { localStorage.removeItem('kanav-analytics-consent'); } catch { /* Storage may be blocked. */ }
+  for (const cookie of document.cookie.split(';')) {
+    const name = cookie.split('=')[0].trim();
+    if (!/^_ga(?:_|$)/.test(name)) continue;
+    for (const domain of ['', ';domain=' + location.hostname, ';domain=.' + location.hostname]) {
+      document.cookie = name + '=;max-age=0;path=/' + domain + ';SameSite=Lax';
     }
   }
-  let enabled = readChoice() === 'granted';
-  if (enabled) enable();
-  const target = document.querySelector('[data-analytics-controls]');
-  if (!target) {
-    if (!document.querySelector('a[href*="/privacy/"]')) {
-      const privacy = document.createElement('a');
-      privacy.className = 'analytics-privacy';
-      privacy.href = location.hostname === 'usword.onrender.com' ? '/privacy/' : 'https://kanavbuilds.github.io/privacy/';
-      privacy.textContent = 'Privacy';
-      (document.querySelector('footer') || document.body).appendChild(privacy);
-    }
-    return;
+  const tag = document.createElement('script');
+  tag.type = 'module';
+  tag.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  tag.setAttribute('data-cf-beacon', JSON.stringify({ token }));
+  document.body.appendChild(tag);
   }
-  const controls = document.createElement('div');
-  controls.className = 'analytics-settings';
-  controls.setAttribute('aria-label', 'Website analytics');
-  const label = document.createElement('span');
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
 
-  function renderChoice() {
-    label.textContent = 'Analytics ' + (enabled ? 'on' : 'off');
-    toggle.textContent = enabled ? 'Disable' : 'Enable';
-    toggle.setAttribute('aria-label', enabled ? 'Disable Google Analytics' : 'Enable Google Analytics');
+  // A disclosure only: no consent banner, visitor identifier, or analytics toggle.
+  const privacy = document.createElement('details');
+  privacy.className = 'site-privacy';
+  privacy.id = 'privacy';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Privacy';
+  const text = document.createElement('p');
+  text.append('This site uses Cloudflare’s cookieless analytics to measure visits and page performance, without tracking individual visitors. ');
+  const more = document.createElement('a');
+  more.href = 'https://www.cloudflare.com/web-analytics/';
+  more.textContent = 'About Cloudflare Web Analytics';
+  text.appendChild(more);
+  const contact = document.createElement('a');
+  contact.href = 'mailto:kanav200701@gmail.com';
+  contact.textContent = 'Contact';
+  text.append(' · ', contact);
+  privacy.append(summary, text);
+  const existing = document.querySelector('[data-site-privacy]');
+  const footer = document.querySelector('footer');
+  if (existing) existing.replaceWith(privacy);
+  else {
+    if (!footer) privacy.classList.add('site-privacy-floating');
+    (footer || document.body).appendChild(privacy);
   }
-  toggle.addEventListener('click', () => {
-    enabled = !enabled;
-    setChoice(enabled ? 'granted' : 'denied');
-    enabled ? enable() : disable();
-    renderChoice();
-  });
-  renderChoice();
-  controls.append(label, toggle);
-  target.appendChild(controls);
+  function revealPrivacy() {
+    if (location.hash === '#privacy') privacy.open = true;
+  }
+  revealPrivacy();
+  window.addEventListener('hashchange', revealPrivacy);
 })();
