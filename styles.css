@@ -12,4 +12,18 @@ li { margin: 4px 0; }
 a { color: #0000ee; text-decoration: underline; }
 a:visited { color: #551a8b; }
 footer { text-align: center; font-size: 13px; }
+.paper header { text-align: left; }
+.paper h1 { line-height: 1.15; }
+.paper nav { margin-bottom: 24px; }
+.paper .publication { margin-top: 12px; }
+.paper .paper-links { margin-top: 16px; }
+.paper dl { margin: 12px 0; }
+.paper dt { font-weight: bold; margin-top: 16px; }
+.paper dd { margin: 4px 0 0; }
+.paper blockquote { margin: 16px 0; padding-left: 18px; border-left: 2px solid #777; }
+.paper pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; padding: 16px; background: #f4f4f4; }
+.paper a { overflow-wrap: anywhere; }
+.skip-link { position: absolute; top: -100px; left: 18px; background: white; padding: 8px; }
+.skip-link:focus { top: 8px; }
+:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
 @media (max-width: 500px) { main { margin-top: 24px; } h1 { font-size: 27px; } }
