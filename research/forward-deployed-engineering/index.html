@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/analytics.css">
+  <script src="/analytics.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Missing Requirements Layer in Forward Deployed Engineering — Kanav Bhatnagar</title>
+  <meta name="description" content="Kanav Bhatnagar’s RE 2026 paper proposes the FDE-RE Layer for preserving requirements, productization rationale, and acceptance evidence across customer deployments. Read the abstract, accepted manuscript, and citation.">
+  <link rel="canonical" href="https://kanavbuilds.github.io/research/forward-deployed-engineering/">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="citation_title" content="The Missing Requirements Layer in Forward Deployed Engineering">
+  <meta name="citation_author" content="Kanav Bhatnagar">
+  <meta name="citation_author_institution" content="Rippling">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="2026 IEEE 34th International Requirements Engineering Conference (RE)">
+  <meta name="citation_firstpage" content="339">
+  <meta name="citation_lastpage" content="344">
+  <meta name="citation_doi" content="10.1109/RE68928.2026.00035">
+  <meta name="citation_pdf_url" content="https://kanavbuilds.github.io/research/forward-deployed-engineering/bhatnagar-2026-forward-deployed-engineering-accepted.pdf">
+  <meta name="citation_language" content="en">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Missing Requirements Layer in Forward Deployed Engineering">
+  <meta property="og:description" content="An RE 2026 paper by Kanav Bhatnagar proposing the FDE-RE Layer: five artifacts for preserving requirements knowledge across delivery and handoff.">
+  <meta property="og:url" content="https://kanavbuilds.github.io/research/forward-deployed-engineering/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "@id": "https://doi.org/10.1109/RE68928.2026.00035",
+    "headline": "The Missing Requirements Layer in Forward Deployed Engineering",
+    "name": "The Missing Requirements Layer in Forward Deployed Engineering",
+    "url": "https://kanavbuilds.github.io/research/forward-deployed-engineering/",
+    "sameAs": "https://doi.org/10.1109/RE68928.2026.00035",
+    "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1109/RE68928.2026.00035"},
+    "author": {"@type": "Person", "name": "Kanav Bhatnagar", "@id": "https://orcid.org/0009-0002-7469-3885", "url": "https://kanavbuilds.github.io/", "sameAs": ["https://www.linkedin.com/in/kanavbhatnagar/", "https://scholar.google.com/citations?user=e4_K-dsAAAAJ&hl=en"]},
+    "publisher": {"@type": "Organization", "name": "IEEE"},
+    "isPartOf": {"@type": "CreativeWork", "name": "2026 IEEE 34th International Requirements Engineering Conference (RE)"},
+    "pagination": "339-344",
+    "inLanguage": "en",
+    "keywords": ["forward deployed engineering", "requirements engineering", "FDE-RE Layer", "productization", "enterprise systems", "AI systems"],
+    "description": "A practitioner-oriented conceptual framework for preserving stakeholder alignment, productization rationale, deployment learning, and acceptance evidence across handoff. The framework has not yet been empirically validated.",
+    "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://kanavbuilds.github.io/research/forward-deployed-engineering/bhatnagar-2026-forward-deployed-engineering-accepted.pdf"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#paper">Skip to paper</a>
+  <header class="site-header"><a class="name" href="/">Kanav Bhatnagar</a><nav aria-label="Main navigation"><a href="/projects/">Projects</a><a href="https://github.com/kanavbuilds">GitHub</a><a href="mailto:kanav200701@gmail.com">Say hello</a></nav></header>
+  <main class="paper" id="paper">
+    <nav aria-label="Breadcrumb"><a href="/">Kanav Bhatnagar</a> / Research</nav>
+    <article>
+      <header>
+        <h1>The Missing Requirements Layer in Forward Deployed Engineering</h1>
+        <p class="publication"><a href="https://orcid.org/0009-0002-7469-3885" rel="author">Kanav Bhatnagar</a> · Rippling</p>
+        <p>2026 IEEE 34th International Requirements Engineering Conference (RE)<br>Industrial Innovation Papers · Pages 339–344 · 2026</p>
+        <p class="paper-links"><a href="bhatnagar-2026-forward-deployed-engineering-accepted.pdf">Read accepted manuscript (PDF)</a> · <a href="https://doi.org/10.1109/RE68928.2026.00035">Published version / DOI</a> · <a href="#citation">Cite this paper</a></p>
+        <p>© 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works.</p>
+      </header>
+      <hr>
+      <section aria-labelledby="summary">
+        <h2 id="summary">In brief</h2>
+        <p>Forward deployed engineers turn ambiguous customer needs into production systems. But tickets, demos, configurations, and code can preserve what was built without preserving why decisions were made or what another customer could reuse.</p>
+        <p>This paper proposes the <strong>FDE-RE Layer</strong>: five lightweight artifacts for carrying requirements knowledge from customer delivery into reusable product capability.</p>
+      </section>
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>Forward Deployed Engineering (FDE) has emerged as a delivery model across enterprise platform vendors and frontier AI companies such as Ramp, Rippling, Salesforce, Anthropic, OpenAI, and Palantir. In these settings, engineers embed with customers, translate ambiguous operational needs into production systems, and feed field learning back into product. This paper argues that the main scaling bottleneck in FDE is the absence of a durable requirements layer connecting customer-specific delivery to stable product capability. Using public role descriptions, adjacent requirements engineering literature, and an anonymized deployment vignette, the paper characterizes FDE as a requirements boundary role and identifies four recurrent requirement decision points: stakeholder success alignment, productization versus bespoke scope, requirement drift during deployment, and operational acceptance evidence. It then proposes the FDE-RE Layer, a lightweight artifact framework for preserving stakeholder alignment, productization rationale, deployment learning, and acceptance evidence across handoff. This framing positions FDE as a concrete industrial challenge for requirements engineering and suggests a practical path for improving reuse without slowing delivery.</p>
+      </section>
+      <section aria-labelledby="framework">
+        <h2 id="framework">The five artifacts</h2>
+        <dl>
+          <dt>Stakeholder-Success Map</dt><dd>Record who defines success, what each stakeholder needs, and where those goals conflict.</dd>
+          <dt>Productization Decision Record</dt><dd>Explain whether work should remain configuration or customer-specific customization, or become reusable product capability. Preserve the rationale, abstraction boundary, and trigger for revisiting the decision.</dd>
+          <dt>Requirement-Drift Log</dt><dd>Capture exceptions, changing policies, failed assumptions, and reuse signals that emerge during pilot and rollout.</dd>
+          <dt>Acceptance Case</dt><dd>Define evidence for operational sign-off, including measurable outcomes, human oversight, auditability, and fallback behavior for AI-enabled workflows.</dd>
+          <dt>Handoff Bundle</dt><dd>Bring the four artifacts together for product teams, with a generalized requirement statement, supporting evidence, open questions, and a productization recommendation.</dd>
+        </dl>
+      </section>
+      <section aria-labelledby="practice">
+        <h2 id="practice">A starting point for practitioners</h2>
+        <p>The paper recommends starting with a Productization Decision Record across three to five engagements. Compare the records and assess whether preserving the rationale would help subsequent deployments before adopting the full framework.</p>
+      </section>
+      <section aria-labelledby="limitations">
+        <h2 id="limitations">Evidence and limitations</h2>
+        <p>This is a practitioner-oriented conceptual framework grounded in public role descriptions, requirements engineering literature, and deployment experience. The vignette is synthesized and anonymized, rather than a formal study of a single engagement.</p>
+        <p><strong>The framework has not yet been empirically validated.</strong> Proposed improvements to reuse, handoff, and deployment outcomes are evaluation hypotheses, not demonstrated results.</p>
+      </section>
+      <section aria-labelledby="citation">
+        <h2 id="citation">Citation</h2>
+        <p>Kanav Bhatnagar. “The Missing Requirements Layer in Forward Deployed Engineering.” <cite>2026 IEEE 34th International Requirements Engineering Conference (RE)</cite>, pp. 339–344, 2026. DOI: <a href="https://doi.org/10.1109/RE68928.2026.00035">10.1109/RE68928.2026.00035</a>.</p>
+        <p><a href="bhatnagar2026fde.bib" download>Download BibTeX</a></p>
+        <pre><code>@inproceedings{bhatnagar2026fde,
+  author = {Kanav Bhatnagar},
+  title = {The Missing Requirements Layer in Forward Deployed Engineering},
+  booktitle = {2026 IEEE 34th International Requirements Engineering Conference (RE)},
+  year = {2026},
+  pages = {339--344},
+  publisher = {IEEE},
+  doi = {10.1109/RE68928.2026.00035}
+}</code></pre>
+      </section>
+      <section aria-labelledby="records">
+        <h2 id="records">Publication and author records</h2>
+        <p><a href="https://ieeexplore.ieee.org/document/11676690">IEEE Xplore</a> · <a href="https://dblp.org/rec/conf/re/Bhatnagar26">DBLP</a> · <a href="https://conf.researchr.org/details/RE-2026/RE-2026-industrial-innovation-papers/5/The-Missing-Requirements-Layer-in-Forward-Deployed-Engineering">Conference listing</a> · <a href="https://scholar.google.com/citations?user=e4_K-dsAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://orcid.org/0009-0002-7469-3885">ORCID</a></p>
+      </section>
+      <hr>
+      <p>The PDF is the author-confirmed final camera-ready manuscript with an added sharing cover sheet. Cite the published IEEE version using its DOI.</p>
+    </article>
+    <hr>
+    <footer><a href="/">Kanav Bhatnagar</a> · <a href="https://www.linkedin.com/in/kanavbhatnagar/">LinkedIn</a> · <a href="/privacy/">Privacy &amp; analytics</a></footer>
+  </main>
+</body>
+</html>
