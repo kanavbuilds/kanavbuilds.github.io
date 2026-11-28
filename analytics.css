@@ -1,7 +1,7 @@
-.analytics-choice { position: fixed; bottom: 16px; right: 16px; width: min(440px, calc(100% - 32px)); padding: 20px; background: #12212a; color: #f1f5f7; border: 1px solid #9aaab3; box-shadow: 0 8px 30px #0005; z-index: 20; font: 14px/1.5 system-ui, sans-serif; }
+.analytics-choice { position: fixed; bottom: 16px; right: 16px; width: min(440px, calc(100% - 32px)); padding: 20px; background: var(--paper); color: var(--ink); border: 1px solid var(--muted); box-shadow: 0 8px 30px #202b3514; z-index: 20; font: 14px/1.5 system-ui, sans-serif; }
 .analytics-choice p { margin: 0 0 16px; }
 .analytics-choice div { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-.analytics-choice button { background: transparent; color: inherit; border: 1px solid #9aaab3; padding: 8px 12px; cursor: pointer; font: inherit; }
+.analytics-choice button { background: transparent; color: inherit; border: 1px solid var(--muted); padding: 8px 12px; cursor: pointer; font: inherit; }
 .analytics-choice a { color: inherit; }
 .analytics-settings { background: none; border: 0; padding: 0; margin-left: 12px; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.analytics-choice button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid #f1f5f7; outline-offset: 4px; }
+.analytics-choice button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }

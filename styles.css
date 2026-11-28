@@ -15,7 +15,7 @@ footer { font-size: 14px; }
 .paper header > p:last-child { font-size: 14px; }
 .paper dt { font-weight: 700; margin-top: 20px; }
 .paper dd { margin: 6px 0 0; color: var(--muted); }
-.paper pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, monospace; padding: 20px; background: #0b1922; border: 1px solid var(--line); }
+.paper pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, monospace; padding: 20px; background: var(--code); border: 1px solid var(--line); }
 .skip-link { position: absolute; top: -100px; left: 18px; background: var(--paper); padding: 8px; }
 .skip-link:focus { top: 8px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }

@@ -1,6 +1,8 @@
-:root { --ink: #f1f5f7; --paper: #12212a; --muted: #9aaab3; --line: #2b3b44; }
+:root { --ink: #202b35; --paper: #fafbfc; --muted: #586773; --line: #dce2e7; --link: #285e83; --code: #f0f3f6; }
 * { box-sizing: border-box; }
 html { background: var(--paper); color: var(--ink); }
 body { margin: 0; font: 16px/1.5 system-ui, -apple-system, sans-serif; }
-a { color: inherit; text-underline-offset: 4px; overflow-wrap: anywhere; }
+a { color: var(--link); text-underline-offset: 4px; overflow-wrap: anywhere; }
 a:hover { text-decoration-thickness: 2px; }
+.name, .project-copy h2 a { color: var(--ink); }
+header nav a { color: inherit; }
