@@ -1,7 +1,9 @@
 .site-privacy { display: inline-block; vertical-align: top; color: inherit; font: 14px/1.6 system-ui,sans-serif; }
 .site-privacy summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.site-privacy p { max-width: 620px; margin: 12px 0 0; font-size: 14px; }
+.site-privacy p { max-width: none; margin: 12px 0 0; font-size: 14px; }
 .site-privacy a { color: inherit; }
 .site-privacy summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .site-privacy-floating { position: fixed; bottom: 8px; left: 8px; z-index: 100; padding: 3px 8px; background: #fafbfc; color: #202b35; }
 .site-privacy-floating[open] { width: min(440px,calc(100% - 16px)); padding: 12px; border: 1px solid #dce2e7; }
+
+footer .site-privacy[open] { display: block; width: 100%; margin-top: 12px; }

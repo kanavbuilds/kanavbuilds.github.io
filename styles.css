@@ -30,7 +30,7 @@ html { scroll-behavior: smooth; }
 .home { width: min(1540px, calc(100% - 64px)); margin: 0 auto; }
 .site-header .name { margin: 0; font-size: 22px; font-weight: 850; line-height: 1.2; letter-spacing: -.04em; }
 .site-header nav { justify-content: flex-end; }
-.home .intro { max-width: 900px; padding: 56px 0 56px; }
+.home .intro { max-width: none; padding: 56px 0 56px; }
 .home .role { margin: 0 0 16px; font-size: clamp(28px,3vw,42px); line-height: 1.18; letter-spacing: -.035em; color: var(--ink); }
 .home .career { font-size: 18px; color: var(--muted); margin-bottom: 24px; }
 .home .bio, .home .background { font-size: 18px; line-height: 1.65; margin: 16px 0 0; color: var(--muted); }
